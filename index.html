@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>QVLP — Ресми лига сайты</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f3f5f7;
+    color:#101820;
+}
+
+header{
+    background:#071b13;
+    color:white;
+    padding:15px 18px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    position:sticky;
+    top:0;
+    z-index:100;
+    box-shadow:0 3px 12px #0004;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:22px;
+    font-weight:900;
+}
+
+.logo-box{
+    width:40px;
+    height:40px;
+    background:#16a05d;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+nav{
+    display:flex;
+    gap:12px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.hero{
+    background:linear-gradient(135deg,#087c46,#032c1d);
+    color:white;
+    padding:45px 20px;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:38px;
+    margin-bottom:8px;
+}
+
+.hero p{
+    color:#d7eee3;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:25px 15px;
+}
+
+.section{
+    margin-bottom:30px;
+}
+
+.section-title{
+    font-size:23px;
+    font-weight:900;
+    margin-bottom:15px;
+}
+
+.news-grid{
+    display:grid;
+    gap:14px;
+}
+
+.news-card{
+    background:white;
+    border-radius:15px;
+    padding:18px;
+    box-shadow:0 3px 15px #00000010;
+}
+
+.news-card h3{
+    font-size:18px;
+    margin:8px 0;
+}
+
+.news-card p{
+    color:#555;
+    line-height:1.5;
+}
+
+.news-date{
+    color:#087c46;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.delete-btn{
+    margin-top:12px;
+    padding:8px 12px;
+    border:0;
+    border-radius:8px;
+    background:#e53935;
+    color:white;
+    cursor:pointer;
+}
+
+.admin-box{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 3px 15px #00000010;
+}
+
+.admin-box input,
+.admin-box textarea{
+    width:100%;
+    padding:13px;
+    margin-bottom:10px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    font-size:15px;
+}
+
+.admin-box textarea{
+    height:100px;
+    resize:none;
+}
+
+.green-btn{
+    width:100%;
+    padding:13px;
+    border:none;
+    border-radius:10px;
+    background:#087c46;
+    color:white;
+    font-size:15px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.logout-btn{
+    width:100%;
+    padding:11px;
+    margin-top:10px;
+    border:none;
+    border-radius:10px;
+    background:#555;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.login-box{
+    background:#f8faf9;
+    border-radius:12px;
+    padding:15px;
+    margin-bottom:15px;
+}
+
+.login-box input{
+    width:100%;
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:9px;
+    margin-bottom:10px;
+}
+
+.admin-panel{
+    display:none;
+}
+
+.admin-status{
+    margin-bottom:12px;
+    font-weight:bold;
+    color:#087c46;
+}
+
+.table-wrapper{
+    overflow-x:auto;
+    border-radius:15px;
+    box-shadow:0 3px 15px #00000010;
+}
+
+table{
+    width:100%;
+    min-width:650px;
+    border-collapse:collapse;
+    background:white;
+}
+
+th{
+    background:#071b13;
+    color:white;
+    padding:13px 10px;
+    font-size:13px;
+}
+
+td{
+    padding:13px 10px;
+    text-align:center;
+    border-bottom:1px solid #eee;
+}
+
+td:nth-child(2){
+    text-align:left;
+    font-weight:bold;
+}
+
+.position{
+    font-weight:bold;
+}
+
+.first{
+    color:#d49b00;
+}
+
+.second{
+    color:#777;
+}
+
+.third{
+    color:#a85b28;
+}
+
+.matches{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 3px 15px #00000010;
+}
+
+.match{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:17px;
+    border-bottom:1px solid #eee;
+}
+
+.match:last-child{
+    border-bottom:none;
+}
+
+.team-name{
+    width:35%;
+    font-weight:bold;
+}
+
+.home{
+    text-align:right;
+}
+
+.away{
+    text-align:left;
+}
+
+.score{
+    font-size:20px;
+    font-weight:900;
+    min-width:70px;
+    text-align:center;
+}
+
+.upcoming{
+    background:white;
+    border-radius:15px;
+    padding:5px 17px;
+    box-shadow:0 3px 15px #00000010;
+}
+
+.upcoming-match{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:17px 0;
+    border-bottom:1px solid #eee;
+    font-weight:bold;
+}
+
+.upcoming-match:last-child{
+    border-bottom:none;
+}
+
+.vs{
+    background:#087c46;
+    color:white;
+    padding:7px 10px;
+    border-radius:8px;
+    font-size:12px;
+}
+
+.teams-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+}
+
+.team-card{
+    background:white;
+    padding:18px 10px;
+    text-align:center;
+    border-radius:14px;
+    box-shadow:0 3px 12px #00000010;
+    font-weight:bold;
+}
+
+.team-logo{
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    margin:0 auto 10px;
+    background:#087c46;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:19px;
+    font-weight:900;
+}
+
+footer{
+    background:#071b13;
+    color:white;
+    text-align:center;
+    padding:25px;
+    margin-top:20px;
+}
+
+footer p{
+    margin-top:7px;
+    color:#b8c8c1;
+    font-size:13px;
+}
+
+@media(max-width:700px){
+
+    .hero h1{
+        font-size:29px;
+    }
+
+    nav{
+        gap:7px;
+    }
+
+    nav a{
+        font-size:11px;
+    }
+
+    .teams-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .match{
+        font-size:13px;
+    }
+
+    .score{
+        font-size:18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        <div class="logo-box">⚽</div>
+        QVLP
+    </div>
+
+    <nav>
+        <a href="#news">Жаңалық</a>
+        <a href="#table">Кесте</a>
+        <a href="#matches">Матчтар</a>
+        <a href="#teams">Командалар</a>
+    </nav>
+
+</header>
+
+<section class="hero">
+
+    <h1>QVLP</h1>
+
+    <p>Ресми футбол лигасының сайты</p>
+
+</section>
+
+<div class="container">
+
+<section class="section" id="news">
+
+    <h2 class="section-title">📰 Соңғы жаңалықтар</h2>
+
+    <div class="news-grid" id="newsList"></div>
+
+</section>
+
+<section class="section">
+
+    <h2 class="section-title">🔐 Админ панель</h2>
+
+    <div class="admin-box">
+
+        <div id="loginArea">
+
+            <div class="login-box">
+
+                <input
+                    type="password"
+                    id="adminPassword"
+                    placeholder="Админ паролін енгіз"
+                >
+
+                <button
+                    class="green-btn"
+                    onclick="loginAdmin()"
+                >
+                    🔐 Админ ретінде кіру
+                </button>
+
+            </div>
+
+        </div>
+
+        <div
+            class="admin-panel"
+            id="adminPanel"
+        >
+
+            <div class="admin-status">
+                ✅ Админ режимі қосылды
+            </div>
+
+            <input
+                type="text"
+                id="newsTitle"
+                placeholder="Жаңалық тақырыбы"
+            >
+
+            <textarea
+                id="newsText"
+                placeholder="Жаңалық мәтіні"
+            ></textarea>
+
+            <input
+                type="date"
+                id="newsDate"
+            >
+
+            <button
+                class="green-btn"
+                onclick="addNews()"
+            >
+                📰 Жаңалықты жариялау
+            </button>
+
+            <button
+                class="logout-btn"
+                onclick="logoutAdmin()"
+            >
+                🚪 Админнен шығу
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section" id="table">
+
+    <h2 class="section-title">📊 Турнирлік кесте</h2>
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Команда</th>
+                    <th>О</th>
+                    <th>Ж</th>
+                    <th>Т</th>
+                    <th>Ұ</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td class="position first">1</td>
+                    <td>🔴 Алматы</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td><b>46</b></td>
+                </tr>
+
+                <tr>
+                    <td class="position second">2</td>
+                    <td>🟢 Алма ата</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td><b>40</b></td>
+                </tr>
+
+                <tr>
+                    <td class="position third">3</td>
+                    <td>⚫ Бейбарыс</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td><b>36</b></td>
+                </tr>
+
+                <tr>
+                    <td>4</td>
+                    <td>Патшалық</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td><b>36</b></td>
+                </tr>
+
+                <tr>
+                    <td>5</td>
+                    <td>Жебе тау</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td><b>36</b></td>
+                </tr>
+
+                <tr>
+                    <td>6</td>
+                    <td>Береке</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td><b>36</b></td>
+                </tr>
+
+                <tr>
+                    <td>7</td>
+                    <td>Алтай Иглз</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td><b>31</b></td>
+                </tr>
+
+                <tr>
+                    <td>8</td>
+                    <td>Ақтөбе</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td><b>29</b></td>
+                </tr>
+
+                <tr>
+                    <td>9</td>
+                    <td>Индер</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td><b>22</b></td>
+                </tr>
+
+                <tr>
+                    <td>10</td>
+                    <td>Ақжар</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td><b>19</b></td>
+                </tr>
+
+                <tr>
+                    <td>11</td>
+                    <td>Алатау</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td><b>18</b></td>
+                </tr>
+
+                <tr>
+                    <td>12</td>
+                    <td>Камал Сити</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td><b>14</b></td>
+                </tr>
+
+                <tr>
+                    <td>13</td>
+                    <td>Орда</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td><b>13</b></td>
+                </tr>
+
+                <tr>
+                    <td>14</td>
+                    <td>Барыс</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td><b>10</b></td>
+                </tr>
+
+                <tr>
+                    <td>15</td>
+                    <td>Айбын</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td><b>4</b></td>
+                </tr>
+
+                <tr>
+                    <td>16</td>
+                    <td>Алаш</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td><b>1</b></td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<section class="section" id="matches">
+
+    <h2 class="section-title">⚽ Соңғы ойындар</h2>
+
+    <div class="matches">
+
+        <div class="match">
+            <div class="team-name home">Индер</div>
+            <div class="score">0 : 4</div>
+            <div class="team-name away">Береке</div>
+        </div>
+
+        <div class="match">
+            <div class="team-name home">Орда</div>
+            <div class="score">1 : 0</div>
+            <div class="team-name away">Ақтөбе</div>
+        </div>
+
+        <div class="match">
+            <div class="team-name home">Камал Сити</div>
+            <div class="score">1 : 2</div>
+            <div class="team-name away">Алматы</div>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section">
+
+    <h2 class="section-title">📅 Алдағы ойындар</h2>
+
+    <div class="upcoming">
+
+        <div class="upcoming-match">
+            <span>Алаш</span>
+            <span class="vs">VS</span>
+            <span>Алтай Иглз</span>
+        </div>
+
+        <div class="upcoming-match">
+            <span>Ақжар</span>
+            <span class="vs">VS</span>
+            <span>Береке</span>
+        </div>
+
+        <div class="upcoming-match">
+            <span>Индер</span>
+            <span class="vs">VS</span>
+            <span>Алматы</span>
+        </div>
+
+        <div class="upcoming-match">
+            <span>Бейбарыс</span>
+            <span class="vs">VS</span>
+            <span>Камал Сити</span>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section" id="teams">
+
+    <h2 class="section-title">🏆 Командалар</h2>
+
+    <div class="teams-grid">
+
+        <div class="team-card">
+            <div class="team-logo">A</div>
+            Алматы
+        </div>
+
+        <div class="team-card">
+            <div class="team-logo">AA</div>
+            Алма ата
+        </div>
+
+        <div class="team-card">
+            <div class="team-logo">Б</div>
+            Бейбарыс
+        </div>
+
+        <div class="team-card">
+            <div class="team-logo">П</div>
+            Патшалық
+        </div>
+
+        <div class="team-card">
+            <div class="team-logo">Ж</div>
+            Жебе тау
+        </div>
+
+        <div class="team-card">
+            <div class="team-logo">Б</div>
+            Береке
+        </div>
+
+        <div class="team-card">
+            <div class="team-logo">AI</div>
+            Алтай Иглз
+        </div>
+
+        <div class="team-card">
+            <div class="team-logo">А</div>
+            Ақтөбе
+        </div>
+
+        <div class="team-card">
+            <div class="team-logo">И</div>
+            Индер
+        </div>
+
+        <div class="team-card">
+            <div class="team-logo">А</div>
+            Ақжар
+        </div>
+
+        <div class="team-card">
+            <div class="team-logo">А</div>
+            Алатау
+        </div>
+
+        <div class="team-card">
+            <div class="team-logo">К</div>
+            Камал Сити
+        </div>
+
+        <div class="team-card">
+            <div class="team-logo">О</div>
+            Орда
+        </div>
+
+        <div class="team-card">
+            <div class="team-logo">Б</div>
+            Барыс
+        </div>
+
+        <div class="team-card">
+            <div class="team-logo">А</div>
+            Айбын
+        </div>
+
+        <div class="team-card">
+            <div class="team-logo">А</div>
+            Алаш
+        </div>
+
+    </div>
+
+</section>
+
+</div>
+
+<footer>
+
+    <h3>⚽ QVLP</h3>
+
+    <p>Ресми футбол лигасының сайты</p>
+
+    <p>© 2026 QVLP. Барлық құқықтар қорғалған.</p>
+
+</footer>
+
+<script>
+
+const ADMIN_PASSWORD = "QVLP2026";
+
+const defaultNews = [
+
+    {
+        title:"Ресми QVLP лигасының сайты ашылды!",
+        text:"QVLP лигасының ресми сайты өз жұмысын бастады.",
+        date:"2026-08-30"
+    },
+
+    {
+        title:"Сұмдық! Бейбарыс клубы Айбын командасын тас-талқан етіп ұтты",
+        text:"Бейбарыс командасы Айбын клубын ірі есеппен жеңіп, жанкүйерлерін қуантты.",
+        date:"2026-08-30"
+    }
+
+];
+
+let news = JSON.parse(
+    localStorage.getItem("qvlpNews")
+);
+
+if(!news){
+
+    news = defaultNews;
+
+    saveNews();
+
+}
+
+function saveNews(){
+
+    localStorage.setItem(
+        "qvlpNews",
+        JSON.stringify(news)
+    );
+
+}
+
+function showNews(){
+
+    const list =
+        document.getElementById("newsList");
+
+    list.innerHTML = "";
+
+    news.forEach((item,index)=>{
+
+        let deleteButton = "";
+
+        if(sessionStorage.getItem("qvlpAdmin") === "true"){
+
+            deleteButton = `
+                <button
+                    class="delete-btn"
+                    onclick="deleteNews(${index})"
+                >
+                    🗑 Өшіру
+                </button>
+            `;
+
+        }
+
+        list.innerHTML += `
+
+            <article class="news-card">
+
+                <div class="news-date">
+                    📅 ${escapeHTML(item.date)}
+                </div>
+
+                <h3>
+                    ${escapeHTML(item.title)}
+                </h3>
+
+                <p>
+                    ${escapeHTML(item.text)}
+                </p>
+
+                ${deleteButton}
+
+            </article>
+
+        `;
+
+    });
+
+}
+
+function loginAdmin(){
+
+    const password =
+        document.getElementById("adminPassword").value;
+
+    if(password === ADMIN_PASSWORD){
+
+        sessionStorage.setItem(
+            "qvlpAdmin",
+            "true"
+        );
+
+        document.getElementById("loginArea").style.display =
+            "none";
+
+        document.getElementById("adminPanel").style.display =
+            "block";
+
+        showNews();
+
+        alert("Админ режимі қосылды! ✅");
+
+    }else{
+
+        alert("Пароль қате! ❌");
+
+    }
+
+}
+
+function logoutAdmin(){
+
+    sessionStorage.removeItem("qvlpAdmin");
+
+    document.getElementById("loginArea").style.display =
+        "block";
+
+    document.getElementById("adminPanel").style.display =
+        "none";
+
+    showNews();
+
+    alert("Админ режимінен шықтыңыз.");
+
+}
+
+function addNews(){
+
+    if(sessionStorage.getItem("qvlpAdmin") !== "true"){
+
+        alert("Алдымен админ ретінде кір!");
+
+        return;
+
+    }
+
+    const title =
+        document.getElementById("newsTitle").value.trim();
+
+    const text =
+        document.getElementById("newsText").value.trim();
+
+    const date =
+        document.getElementById("newsDate").value;
+
+    if(
+        title === "" ||
+        text === "" ||
+        date === ""
+    ){
+
+        alert("Барлық жерді толтыр!");
+
+        return;
+
+    }
+
+    news.unshift({
+
+        title:title,
+        text:text,
+        date:date
+
+    });
+
+    saveNews();
+
+    showNews();
+
+    document.getElementById("newsTitle").value = "";
+
+    document.getElementById("newsText").value = "";
+
+    document.getElementById("newsDate").value = "";
+
+    alert("Жаңалық жарияланды! ✅");
+
+}
+
+function deleteNews(index){
+
+    if(sessionStorage.getItem("qvlpAdmin") !== "true"){
+
+        alert("Сізде рұқсат жоқ!");
+
+        return;
+
+    }
+
+    const confirmDelete =
+        confirm("Бұл жаңалықты өшіру керек пе?");
+
+    if(confirmDelete){
+
+        news.splice(index,1);
+
+        saveNews();
+
+        showNews();
+
+    }
+
+}
+
+function escapeHTML(text){
+
+    return String(text)
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;")
+        .replace(/'/g,"&#039;");
+
+}
+
+function checkAdmin(){
+
+    if(sessionStorage.getItem("qvlpAdmin") === "true"){
+
+        document.getElementById("loginArea").style.display =
+            "none";
+
+        document.getElementById("adminPanel").style.display =
+            "block";
+
+    }
+
+    showNews();
+
+}
+
+checkAdmin();
+
+</script>
+
+</body>
+                                 </html>
